@@ -1,0 +1,6 @@
+- name: shell vs command
+  hosts: frontend
+  tasks:
+  - name: redirect ls output to a file 
+    ansible.builtin.shell: "ls -ltr > /tmp/output.txt"
+    register: "{{command-result}}"
