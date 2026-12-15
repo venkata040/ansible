@@ -1,0 +1,13 @@
+- name: functions
+  hosts: local
+  connection: local
+  vars: 
+    persons: "Ramesh, suresh, kittu"
+  tasks:
+   - name: undefined variables
+     ansible.builtin.debug:
+      msg: "Hello, {{ person | default ('Ramesh') }}"
+
+   - name: print names
+     ansible.builtin.debug:
+       msg: "Hello, {{ person | split(',') }}"  
