@@ -11,3 +11,12 @@
    - name: print names
      ansible.builtin.debug:
        msg: "Hello, {{ person | split(',') }}"  
+
+   - name: convert map into list
+     vars: 
+      course:
+       name: ansible
+       trainer: sivakumar
+       duration: 10hr
+     ansible.builtin.debug:
+        msg: "course info: {{ course | dict2items}}" 
